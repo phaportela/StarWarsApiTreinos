@@ -10,6 +10,8 @@ import java.nio.charset.StandardCharsets;
 
 public class StarWarsService {
 
+    private final HttpClient client = HttpClient.newHttpClient();
+
     public String buscarPersonagem(String nome)
             throws IOException, InterruptedException {
 
@@ -18,8 +20,6 @@ public class StarWarsService {
 
         String endereco =
                 "https://www.swapi.tech/api/people/?name=" + nomeFormatado;
-
-        HttpClient client = HttpClient.newHttpClient();
 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(endereco))
@@ -31,10 +31,9 @@ public class StarWarsService {
 
         return response.body();
     }
+
     public String buscarPorUrl(String url)
             throws IOException, InterruptedException {
-
-        HttpClient client = HttpClient.newHttpClient();
 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
